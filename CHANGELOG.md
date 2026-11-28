@@ -6,6 +6,13 @@
 
 ---
 
+## 2026-11-27 — v2.29
+
+- 按用户要求将 AWS 全部改走美国出口：IP 规则区的 `Amazon_IP` 由 `Proxy` 改挂 `USNet`（位置保持在 `Game_IP` / `Supercell_IP` / `Blizzard_IP` / `GlobalMedia_IP` 之后不变）
+- 配合 Openclash-Rule 在 `US_Domain` 补齐 AWS 全球官方域名（含 `.aws`、`amazonaws.com`、`awsapps.com`、`cloudfront.net` 等，不含中国区）
+
+---
+
 ## 2026-11-18 — v2.28
 
 - 按用户要求注释停用 `BRNet` 锚点和 `🇧🇷 BR Node` 节点池，`BR_Domain` 改归 `USNet`，规则位置保持不变
