@@ -98,7 +98,7 @@ Clash 的 `select` 组在没有选择记录时使用**第一个候选**。改造
 | Social Media | `Proxy` | 延迟优先，含 Telegram（v2.16 并入）；Meta 由更早的 Meta 组处理 |
 | GitHub / Microsoft / Apple / Speedtest | `Proxy` | 延迟优先 |
 | Game Platform / Steam | `Proxy` | 第二候选 `Global Direct`；Steam 各区定价不同，v2.17 补齐 UK / EU / AU / BR 候选，v2.23 起 EU 去掉，v2.28 起 BR 并入 US |
-| UnpopularNet / Others | `Proxy` | `UnpopularNet` 是给以后添加冷门地区节点预留的组；`Others` 即 `[]FINAL` 兜底 |
+| UnpopularNet / Others | `Proxy` | `UnpopularNet` 是给冷门地区节点预留的组（承载 `Tur_Domain`），v2.33 起按用户要求增加 `BRNet` / `NGNet` / `PHNet` 候选（住宅 SOCKS5，需手选）；`Others` 即 `[]FINAL` 兜底 |
 | PT | `Global Direct` | PT 必须走本地出口 |
 | Domestic | `Global Direct` | 国区服务：网易云、小米、国内视频（v2.16 由 Netease / Xiaomi / Domestic TV 合并） |
 | Self-Hosted | `Global Direct` | 默认直连，被墙时面板切代理 |

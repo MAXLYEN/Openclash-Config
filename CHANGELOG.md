@@ -6,6 +6,12 @@
 
 ---
 
+## 2026-12-05 — v2.33
+
+- 按用户要求（「把几个冷门节点加到UnpopularNet」）自定义组 `UnpopularNet` 由 `Proxy, Auto-Test` 改为 `Proxy, BRNet, NGNet, PHNet, Auto-Test`：默认仍为 `Proxy`，`Tur_Domain` 出口不变；只加锚点组，不直接引用节点池。属于规则 4「自定义组不改候选」的用户指定例外，原行以 `;【冷门节点 v2.33】` 前缀注释保留
+
+---
+
 ## 2026-12-05 — v2.32
 
 - 按用户要求接入菲律宾住宅 SOCKS5 落地节点 `PH-SOCKS-1`：新增 `🇵🇭 PH Node` 池（正则只写 `PH-SOCKS`，备用区注释掉的通用 PH 池不启用）与 `PHNet` 锚点，结构同 `BRNet` / `NGNet`
