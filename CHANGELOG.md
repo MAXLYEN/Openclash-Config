@@ -6,6 +6,14 @@
 
 ---
 
+## 2026-12-05 — v2.31
+
+- 住宅 SOCKS5 按流量计费，按用户要求不让测速自动选中：`Auto-Test` 正则由 `.*` 改为排除 `BR-SOCKS` / `NG-SOCKS` 开头节点的展开式（只用 RE2 支持的语法，已用 Go `regexp` 实测：两个住宅节点不匹配，机场节点、`US-ATT-*`、`RackNerd-*` 照常匹配）。其他自动选择组（各节点池、`🇺🇸 US Alt`）本就不收这两个节点。住宅节点只在面板手选 `BRNet` / `NGNet` 或锚点末尾 `.*` 时使用
+- `Spotify`、`YouTube` 去掉 v2.30 新加的 `BRNet` 候选，只保留 `NGNet`，默认仍为 `USNet`；`BRNet` 锚点与 `BR_Domain → BRNet` 规则不变
+- 原 `Auto-Test` 行以 `;【住宅排除 v2.31】` 前缀注释保留
+
+---
+
 ## 2026-12-05 — v2.30
 
 - 按用户要求接入两个在 Xboard 自建的住宅 SOCKS5 落地节点：`BR-SOCKS-1`（巴西）、`NG-SOCKS-1`（尼日利亚）

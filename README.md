@@ -72,8 +72,8 @@ Layer 2  平台组（select）      Netflix / ChatGPT / Cryptocurrency / Steam /
 | `UKNet` | 英国，仅本地服务 |
 | `EUNet` | 欧洲；v2.23 起默认走英国节点池，要走欧洲时在面板里从 `.*` 选具体节点 |
 | `AUNet` | 大洋洲 |
-| `BRNet` | 巴西网站；v2.30 起只走自建巴西住宅 SOCKS5，也是 Spotify / YouTube 的候选 |
-| `NGNet` | 尼日利亚住宅 SOCKS5（v2.30 新增），Spotify / YouTube 的候选 |
+| `BRNet` | 巴西网站；v2.30 起只走自建巴西住宅 SOCKS5 |
+| `NGNet` | 尼日利亚住宅 SOCKS5（v2.30 新增），Spotify / YouTube 的候选；住宅节点不进 Auto-Test（v2.31） |
 
 详见 [docs/architecture.md](docs/architecture.md)。
 
