@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-11-28T00:16:02+00:00",
+  "built_at": "2026-12-05T15:20:59+00:00",
   "files": {
     "Custom_Clash.ini": {
       "src_sha256": "f0122d85cf4ca64c70a71a872bbf821a302b093fa6e991b18e99f3db21df9339",
@@ -12,15 +12,15 @@
       "groups": 57
     },
     "Custom_Clash_V2.ini": {
-      "src_sha256": "ae1c1ba5b312795c05ead52d34cb121e3516aa7126a69d084d5b5cc420fa4054",
-      "dist_sha256": "55ec441f37fb46c2a7af2b46004c5b0c89620d3a44fbd74ff8620e150e6e1134",
-      "src_lines": 601,
-      "dist_lines": 221,
-      "src_bytes": 59487,
-      "dist_bytes": 21908,
+      "src_sha256": "3408e85b3ba97c1ed24cedaa5c1ee8e1d2b5a8532638b4d6ce0e275e2c8291fc",
+      "dist_sha256": "b22b2ce78990dc94785f9d4e386a0cac8e018d631bf618f5cd8c16cb2cb6ee9c",
+      "src_lines": 619,
+      "dist_lines": 225,
+      "src_bytes": 61724,
+      "dist_bytes": 22304,
       "rulesets": 166,
-      "groups": 52,
-      "debug_sha256": "505e11ed0a7a8389d00c30ec10063171e93d44585b4c24b0ad120a55f07288c9"
+      "groups": 56,
+      "debug_sha256": "bf0a8f8a29b6e68ea46e057c21d20152e9bfd48535be8e322ea0e075fc2d9d89"
     }
   }
 }

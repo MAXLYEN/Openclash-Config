@@ -6,6 +6,16 @@
 
 ---
 
+## 2026-12-05 — v2.30
+
+- 按用户要求接入两个在 Xboard 自建的住宅 SOCKS5 落地节点：`BR-SOCKS-1`（巴西）、`NG-SOCKS-1`（尼日利亚）
+- 恢复 v2.28 停用的 `BRNet` 锚点与 `🇧🇷 BR Node` 池，池正则改为只匹配 `BR-SOCKS`，不收机场的巴西节点；`BR_Domain` 由 `USNet` 改回 `BRNet`（规则位置不变）
+- 新增 `NGNet` 锚点与 `🇳🇬 NG Node` 池（正则 `NG-SOCKS`），结构与其他地区锚点一致
+- `Spotify`、`YouTube` 组增加 `BRNet` / `NGNet` 候选，默认仍为 `USNet`
+- v2.28 并入 `USNet` 的其他平台组巴西候选（Netflix、Steam、Bybit Global 等）不恢复。改动前的原行以 `;【住宅落地 v2.30】` 前缀注释保留；`validate_ini.py` 的 `PAIRED_EXEMPT` 补上 `NGNet`
+
+---
+
 ## 2026-11-27 — v2.29
 
 - 按用户要求将 AWS 全部改走美国出口：IP 规则区的 `Amazon_IP` 由 `Proxy` 改挂 `USNet`（位置保持在 `Game_IP` / `Supercell_IP` / `Blizzard_IP` / `GlobalMedia_IP` 之后不变）

@@ -151,6 +151,7 @@ push 与定时任务不带该参数，校验的仍是镜像本身的真实可用
 - **EU 并入 UK（v2.23 起，用户 2026-10-25 决定）**：欧洲规则（`EUNet_Domain` / `EUNet_IP` / `BybitEU_Domain`）仍指向 `EUNet`，但 `EUNet` 第一候选改为 🇬🇧 UK Node，🇩🇪 DE Node 池与 🏠 DE Home 注释停用；平台组（含 `Custom-Made`）去掉 `EUNet` 候选。cfg 里原行以 `;【EU 并入 UK v2.23】` 前缀注释保留，紧随其后的是新行；改回时删新行、去掉原行前缀。用户实测英国 IP 可登录 Bybit EU App
 - 用户已拍板的个案：`Game Platform` 不按商店拆（Epic / EA / PSN / eShop 等价格随账号区，切代理改变不了）；`Ozon` 留在 `Shopping Platform`
 - **BR 并入 US（v2.28 起，用户 2026-11-18 决定）**：注释停用 `BRNet` 锚点与 `🇧🇷 BR Node` 池，`BR_Domain` 在原规则位置改归 `USNet`；所有启用的平台组将 `BRNet` 候选迁到 `USNet` 并合并重复项，含 `Custom-Made`、`Bybit Global`。`Bybit Global` 默认仍是 `AUNet`，新增 `USNet` / `USAlt` 为用户指定的例外，美国仍属于该平台受限地区。原行以 `;【BR 并入 US v2.28】` 注释保留，恢复时先恢复池和锚点，再恢复规则与候选
+- **住宅 SOCKS5 落地（v2.30 起，用户 2026-12-05 决定）**：用户在 Xboard 自建 `BR-SOCKS-1`（巴西）、`NG-SOCKS-1`（尼日利亚）两个住宅落地节点。恢复 `BRNet` 锚点与 `🇧🇷 BR Node` 池、新增 `NGNet` 与 `🇳🇬 NG Node`，池正则只写 `BR-SOCKS` / `NG-SOCKS`（不收机场同地区节点）；`BR_Domain` 改回 `BRNet`；`Spotify`、`YouTube` 加 `BRNet` / `NGNet` 候选，默认仍为 `USNet`。v2.28 并入 `USNet` 的其他平台组巴西候选（Netflix、Steam、Bybit Global 等）不在此次范围、未恢复。原行以 `;【住宅落地 v2.30】` 注释保留
 
 ---
 

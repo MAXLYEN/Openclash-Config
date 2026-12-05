@@ -66,7 +66,7 @@ INTENTIONALLY_EMPTY = {
 # 都必须也能选 USAlt。以后需要别的成对关系时在这里加一对。规则见 docs/design-notes.md 第二节规则 6
 PAIRED_GROUPS = {'USNet': 'USAlt'}
 # 不参与成对检查的组：地区锚点组（锚点之间不互相引用；节点池不是 select 引用组，自然不触发）
-PAIRED_EXEMPT = {'Proxy', 'HKNet', 'USNet', 'USAlt', 'JPNet', 'SGNet', 'UKNet', 'EUNet', 'AUNet', 'BRNet'}
+PAIRED_EXEMPT = {'Proxy', 'HKNet', 'USNet', 'USAlt', 'JPNet', 'SGNet', 'UKNet', 'EUNet', 'AUNet', 'BRNet', 'NGNet'}
 
 errors, warns = [], []
 # 头部注释里带这个标记的文件，其 ERROR 降级为 WARN，不阻断构建。
