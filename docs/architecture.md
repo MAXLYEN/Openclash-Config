@@ -9,13 +9,13 @@
 ```
 Layer 0  节点池（url-test，正则匹配机场节点名）
          🇭🇰 HK Node / 🇯🇵 JP Node / 🇸🇬 SG Node / 🇺🇸 US Node
-         🇬🇧 UK Node / 🇩🇪 DE Node / 🇦🇺 AU Node / 🇧🇷 BR Node / 🇳🇬 NG Node
-         （🇩🇪 DE Node v2.23 起注释停用；🇧🇷 BR / 🇳🇬 NG 自 v2.30 起只收自建住宅 SOCKS5 节点，见第二节）
+         🇬🇧 UK Node / 🇩🇪 DE Node / 🇦🇺 AU Node / 🇧🇷 BR Node / 🇳🇬 NG Node / 🇵🇭 PH Node
+         （🇩🇪 DE Node v2.23 起注释停用；🇧🇷 BR / 🇳🇬 NG 自 v2.30、🇵🇭 PH 自 v2.32 起只收自建住宅 SOCKS5 节点，见第二节）
          🇺🇸 US Alt（fallback：RackNerd 优先，不可用时退回 🇺🇸 US Node）
          ↑ 唯一跟机场节点名打交道的一层。机场全量改名时只需要改这一层的正则
 
 Layer 1  地区锚点（select，第一候选 = 对应节点池，末尾带 .*）
-         Proxy(HK) / HKNet / USNet / JPNet / SGNet / UKNet / EUNet / AUNet / BRNet / NGNet
+         Proxy(HK) / HKNet / USNet / JPNet / SGNet / UKNet / EUNet / AUNet / BRNet / NGNet / PHNet
          USAlt（美国备用出口，见第六节）
          ↑ 常驻节点组，也是没有专用节点的地区的挂靠落点
 
@@ -38,6 +38,7 @@ Layer 2  平台组（select，候选 = 锚点组，第一个 = 该平台默认�
 - **BR 并入 US**（v2.28 起）：`BRNet` 与 `🇧🇷 BR Node` 注释停用，`BR_Domain` 归 `USNet`，平台组的巴西候选迁到美国并合并重复项；原行以 `;【BR 并入 US v2.28】` 前缀注释保留
 - **住宅 SOCKS5 落地**（v2.30 起，用户 2026-12-05 指定）：恢复 `BRNet` 与 `🇧🇷 BR Node`、新增 `NGNet` 与 `🇳🇬 NG Node`，两个池的正则只写 `BR-SOCKS` / `NG-SOCKS`，只收用户在 Xboard 自建的住宅落地节点，不收机场的同地区节点；`BR_Domain` 改回 `BRNet`。v2.28 并入 `USNet` 的其他平台组巴西候选不恢复；原行以 `;【住宅落地 v2.30】` 前缀注释保留
 - **住宅节点不进 Auto-Test**（v2.31 起，用户 2026-12-05 指定）：住宅 SOCKS5 按流量计费，`Auto-Test` 的正则由 `.*` 改为排除 `BR-SOCKS` / `NG-SOCKS` 开头节点的展开式（Go RE2 不支持断言，只能逐位写补集），住宅节点只在面板手选 `BRNet` / `NGNet` 或锚点末尾 `.*` 时使用；其他节点池与 `🇺🇸 US Alt` 本就不收它们。改住宅节点命名前缀时必须同步改 `Auto-Test` 正则
+- **菲律宾住宅落地**（v2.32 起，用户 2026-12-05 指定）：新增 `🇵🇭 PH Node`（正则只写 `PH-SOCKS`）与 `PHNet`，Openclash-Rule 从 `JP_Domain` 拆出的 `PH_Domain` 归 `PHNet`，排在 ⑨ 区 `US_Domain` 之前（其中 gcash 的 S3 域名会被 `US_Domain` 的 `amazonaws.com` 截走）；`Auto-Test` 排除正则补上 `PH-SOCKS`。平台组不放 `PHNet`；`PH_IP` 目前为空占位，暂不引用
 - **`USNet` 与 `USAlt` 同时出现**（v2.22 起）：凡能选 `USNet` 的平台组（含用户自定义组）都能选 `USAlt`，紧跟 `USNet`；节点池与锚点组不动。由 `validate_ini.py` 的 `PAIRED_GROUPS` 检查，规则见 design-notes 第二节规则 6
 
 ---
@@ -50,12 +51,13 @@ Layer 2  平台组（select，候选 = 锚点组，第一个 = 该平台默认�
 | `HKNet` | 🇭🇰 HK | 香港本地：`HK_Domain`（港银行、券商、`.com.hk` 等）、`HK_IP`、`HK-wifi-call`，以及巴哈姆特动画疯（`Bahamut_Domain` / `GEOSITE,bahamut`，v2.26 起直挂 `HKNet`）。v2.16 从 `Proxy` 拆出，切换 `Proxy` 出口时香港本地服务仍走香港 |
 | `USNet` | 🇺🇸 US | 美国，美区专属服务（美国 Hulu、Talkatone、Google Voice、Nvidia（临时）直接挂这里；PrimeVideo / Spotify / TikTok / X / Meta / 购物的默认出口）；美国本土金融与 VoIP；AI 平台组与 AI 兜底 `category-ai-!cn` 的默认出口 |
 | `SGNet` | 🇸🇬 SG | 新加坡，亚洲金融分流中心，亚洲虚拟币业务平台基本都走这里 |
-| `JPNet` | 🇯🇵 JP | 日本本地服务与日本 Hulu，以及 Netflix（含 `fast.com`）/ YouTube / Emby / 即时通讯的默认出口；**没有专用节点的地区统一挂靠这里**（如菲律宾，内容已并入 `JP_Domain`） |
+| `JPNet` | 🇯🇵 JP | 日本本地服务与日本 Hulu，以及 Netflix（含 `fast.com`）/ YouTube / Emby / 即时通讯的默认出口；**没有专用节点的地区统一挂靠这里**（菲律宾 v2.32 起改走 `PHNet`） |
 | `UKNet` | 🇬🇧 UK | 英国，**只放本地服务**（银行、Britbox、UK 媒体），不承担通用代理 |
 | `EUNet` | 🇩🇪 DE → 🇬🇧 UK（v2.23） | 欧洲；Bybit EU App 的出口（EEA 用户归 Bybit EU，必须走欧洲）。v2.23 起默认英国池（用户 2026-10-25 指定，并实测英国 IP 可登录 Bybit EU），🇩🇪 DE 池注释停用；要走欧洲时在面板里从 `.*` 选具体节点 |
 | `AUNet` | 🇦🇺 AU | 大洋洲 |
 | `BRNet` | 🇧🇷 BR（`BR-SOCKS`） | 巴西：只承接 `BR_Domain`。v2.28 曾停用并入 `USNet`，v2.30 起恢复，只走自建巴西住宅 SOCKS5（BR-SOCKS-1）；v2.31 起不再作为平台组候选 |
 | `NGNet` | 🇳🇬 NG（`NG-SOCKS`） | 尼日利亚（v2.30 新增）：暂无地区规则，只作为 Spotify / YouTube 的候选，走自建尼日利亚住宅 SOCKS5（NG-SOCKS-1） |
+| `PHNet` | 🇵🇭 PH（`PH-SOCKS`） | 菲律宾（v2.32 新增）：`PH_Domain`（coins.ph、Maya、GCash、Globe 等钱包 / 银行 / 运营商），走自建菲律宾住宅 SOCKS5（PH-SOCKS-1）；不作平台组候选 |
 | `USAlt` | 🇺🇸 US Alt | 美国备用出口：只给常用美国节点被平台降级的服务用（首批 Meta AI），日常美国流量仍走 `USNet` |
 
 `Proxy` 保留原名而没有改成 `HKNet`，因为它同时承担「通用代理入口」的角色，很多平台组的第二候选指向它。v2.16 另建 `HKNet` 只放香港本地规则，`Proxy` 专做通用代理；平台组里的「香港」候选仍写 `Proxy`。

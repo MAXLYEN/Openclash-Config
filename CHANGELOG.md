@@ -6,6 +6,15 @@
 
 ---
 
+## 2026-12-05 — v2.32
+
+- 按用户要求接入菲律宾住宅 SOCKS5 落地节点 `PH-SOCKS-1`：新增 `🇵🇭 PH Node` 池（正则只写 `PH-SOCKS`，备用区注释掉的通用 PH 池不启用）与 `PHNet` 锚点，结构同 `BRNet` / `NGNet`
+- 引用 Openclash-Rule `191b780` 新增的 `PH_Domain`（11 条：coins.ph 系、Maya、OwnBank、GCash / Mynt、Globe，原在 `JP_Domain`），归 `PHNet`，放在 ⑨ 地区区 `US_Domain` 之前：`m-gcash-com.s3.ap-southeast-1.amazonaws.com` 放后面会被 `US_Domain` 的 `amazonaws.com` 截走。平台专属区之后的位置不变，不抢平台组。`PH_IP` 目前是空占位，暂不引用
+- `Auto-Test` 排除正则补上 `PH-SOCKS`（Go `regexp` 实测：BR/NG/PH 三个住宅节点不匹配，机场节点、`US-ATT-*`、`RackNerd-*` 照常匹配）；原行以 `;【菲律宾住宅 v2.32】` 前缀注释保留
+- 头部与 docs 中「JPNet 挂靠菲律宾」的说明改为菲律宾走 `PHNet`；平台组不加 `PHNet`；`validate_ini.py` 的 `PAIRED_EXEMPT` 补上 `PHNet`
+
+---
+
 ## 2026-12-05 — v2.31
 
 - 住宅 SOCKS5 按流量计费，按用户要求不让测速自动选中：`Auto-Test` 正则由 `.*` 改为排除 `BR-SOCKS` / `NG-SOCKS` 开头节点的展开式（只用 RE2 支持的语法，已用 Go `regexp` 实测：两个住宅节点不匹配，机场节点、`US-ATT-*`、`RackNerd-*` 照常匹配）。其他自动选择组（各节点池、`🇺🇸 US Alt`）本就不收这两个节点。住宅节点只在面板手选 `BRNet` / `NGNet` 或锚点末尾 `.*` 时使用

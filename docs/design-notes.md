@@ -132,7 +132,7 @@ push 与定时任务不带该参数，校验的仍是镜像本身的真实可用
 1. **归属**
    - a. 只能在一个地区使用的平台 → 直接挂该地区锚点（美国 Hulu、Talkatone、Google Voice → `USNet`；日本 Hulu → `JPNet`；英国媒体 → `UKNet`；Bybit EU → `EUNet`；各地 Wi-Fi 通话 → 对应锚点）
    - b. 能在多个地区使用、且各地区内容 / 价格 / 可用性不同的平台 → 独立平台组（Netflix、Steam、Claude、Meta 等）
-   - c. 没有专用节点的地区 → 挂靠最近锚点（菲律宾 → `JPNet`，内容并入 `JP_Domain`）
+   - c. 没有专用节点的地区 → 挂靠最近锚点（如菲律宾曾挂靠 `JPNet`、内容并入 `JP_Domain`；v2.32 起菲律宾有自建住宅节点，拆为 `PH_Domain` → `PHNet`）
 2. **拆分**：一个组里混着「地区需求不同」的服务时拆开（`HKNet` 从 `Proxy` 拆出、`Shopee` 从 `Shopping Platform` 拆出）
 3. **合并**：候选列表相同不是合并理由；只有切地区对这些服务都没有意义时才合并，并且由用户逐个拍板（已拍板：网易云 / 小米 / 国内视频 → `Domestic`，Google FCM → `Google`，Telegram → `Social Media`）
 4. **不动**：用户自定义的组不拆、不并、不改候选 —— `Self-Hosted`、`Custom-Made`、`UnpopularNet`（给以后的冷门地区节点预留）、`USAlt`、`Bybit Global`、`PT`。例外：v2.23 按用户指定，`Custom-Made` 的 `EUNet` 候选随「EU 并入 UK」一并去掉；v2.28 按用户要求将所有 BR 连接迁到 US，`Custom-Made`、`Bybit Global` 的 `BRNet` 候选也迁到 `USNet`（按规则 6 配对 `USAlt`）
@@ -151,7 +151,7 @@ push 与定时任务不带该参数，校验的仍是镜像本身的真实可用
 - **EU 并入 UK（v2.23 起，用户 2026-10-25 决定）**：欧洲规则（`EUNet_Domain` / `EUNet_IP` / `BybitEU_Domain`）仍指向 `EUNet`，但 `EUNet` 第一候选改为 🇬🇧 UK Node，🇩🇪 DE Node 池与 🏠 DE Home 注释停用；平台组（含 `Custom-Made`）去掉 `EUNet` 候选。cfg 里原行以 `;【EU 并入 UK v2.23】` 前缀注释保留，紧随其后的是新行；改回时删新行、去掉原行前缀。用户实测英国 IP 可登录 Bybit EU App
 - 用户已拍板的个案：`Game Platform` 不按商店拆（Epic / EA / PSN / eShop 等价格随账号区，切代理改变不了）；`Ozon` 留在 `Shopping Platform`
 - **BR 并入 US（v2.28 起，用户 2026-11-18 决定）**：注释停用 `BRNet` 锚点与 `🇧🇷 BR Node` 池，`BR_Domain` 在原规则位置改归 `USNet`；所有启用的平台组将 `BRNet` 候选迁到 `USNet` 并合并重复项，含 `Custom-Made`、`Bybit Global`。`Bybit Global` 默认仍是 `AUNet`，新增 `USNet` / `USAlt` 为用户指定的例外，美国仍属于该平台受限地区。原行以 `;【BR 并入 US v2.28】` 注释保留，恢复时先恢复池和锚点，再恢复规则与候选
-- **住宅 SOCKS5 落地（v2.30 起，用户 2026-12-05 决定）**：用户在 Xboard 自建 `BR-SOCKS-1`（巴西）、`NG-SOCKS-1`（尼日利亚）两个住宅落地节点。恢复 `BRNet` 锚点与 `🇧🇷 BR Node` 池、新增 `NGNet` 与 `🇳🇬 NG Node`，池正则只写 `BR-SOCKS` / `NG-SOCKS`（不收机场同地区节点）；`BR_Domain` 改回 `BRNet`；`Spotify`、`YouTube` 加 `NGNet` 候选，默认仍为 `USNet`（v2.30 同时加的 `BRNet` 于 v2.31 按用户要求去掉，`BRNet` 只承接 `BR_Domain`）。v2.31 起 `Auto-Test` 排除 `BR-SOCKS` / `NG-SOCKS` 开头节点（住宅按流量计费，不能被测速自动选中），原行以 `;【住宅排除 v2.31】` 注释保留。v2.28 并入 `USNet` 的其他平台组巴西候选（Netflix、Steam、Bybit Global 等）不在此次范围、未恢复。原行以 `;【住宅落地 v2.30】` 注释保留
+- **住宅 SOCKS5 落地（v2.30 起，用户 2026-12-05 决定）**：用户在 Xboard 自建 `BR-SOCKS-1`（巴西）、`NG-SOCKS-1`（尼日利亚）两个住宅落地节点。恢复 `BRNet` 锚点与 `🇧🇷 BR Node` 池、新增 `NGNet` 与 `🇳🇬 NG Node`，池正则只写 `BR-SOCKS` / `NG-SOCKS`（不收机场同地区节点）；`BR_Domain` 改回 `BRNet`；`Spotify`、`YouTube` 加 `NGNet` 候选，默认仍为 `USNet`（v2.30 同时加的 `BRNet` 于 v2.31 按用户要求去掉，`BRNet` 只承接 `BR_Domain`）。v2.31 起 `Auto-Test` 排除 `BR-SOCKS` / `NG-SOCKS` 开头节点（住宅按流量计费，不能被测速自动选中），原行以 `;【住宅排除 v2.31】` 注释保留。v2.32 起新增菲律宾住宅节点 `PH-SOCKS-1`：`🇵🇭 PH Node`（正则 `PH-SOCKS`）+ `PHNet`，`PH_Domain` → `PHNet` 排在 ⑨ 区 `US_Domain` 之前（gcash 的 S3 域名会被 `US_Domain` 的 `amazonaws.com` 截走），`Auto-Test` 排除补上 `PH-SOCKS`，平台组不加 `PHNet`；原 Auto-Test 行以 `;【菲律宾住宅 v2.32】` 注释保留。v2.28 并入 `USNet` 的其他平台组巴西候选（Netflix、Steam、Bybit Global 等）不在此次范围、未恢复。原行以 `;【住宅落地 v2.30】` 注释保留
 
 ---
 
@@ -170,7 +170,7 @@ push 与定时任务不带该参数，校验的仍是镜像本身的真实可用
 ⑥  PT                 PT → public-tracker → PrivateTracker
 ⑦  泛直连             UK-wifi-call → Direct_Domain → Download
 ⑧  平台专属           所有 XXX_Domain + 对应 GEOSITE 兜底，ChinaMedia 垫底
-⑨  地区专属           EUNet → UK → SG → US → JP → HK → AU → BR → Tur → IPCheck
+⑨  地区专属           EUNet → UK → SG → PH → US → JP → HK → AU → BR → Tur → IPCheck
 ⑩  泛分类 GEOSITE     communication → social-media → ai → cryptocurrency
                       → games-!cn → entertainment → ecommerce
 ⑪  GFW 兜底           gfw → ProxyGFWlist ×3
